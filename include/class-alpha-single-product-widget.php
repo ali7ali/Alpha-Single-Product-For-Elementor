@@ -664,17 +664,18 @@ class Alpha_SP_Widget extends Widget_Base {
 	}
 
 	/**
-	 * Return Add To Cart Text
+	 * Customize the label for products that can be added directly to the cart.
+	 *
+	 * @param string      $label   WooCommerce's default label.
+	 * @param \WC_Product $product Product being displayed.
+	 * @return string
 	 */
-	public function add_to_cart_text() {
-		// Define a default translatable string.
-		$default_text = __( 'Add to Cart', 'alpha-single-product-for-elementor' );
+	public function add_to_cart_text( $label, $product ) {
+		if ( ! $product->is_type( 'simple' ) || ! $product->is_purchasable() || ! $product->is_in_stock() ) {
+			return $label;
+		}
 
-		// Get the custom text from settings.
-		$custom_text = $this->get_settings( 'product_action_button_text' );
-
-		// If custom text exists, use it; otherwise, use the default text.
-		return ! empty( $custom_text ) ? esc_html( $custom_text ) : $default_text;
+		return $this->get_settings_for_display( 'product_action_button_text' );
 	}
 
 	/**
@@ -719,10 +720,7 @@ class Alpha_SP_Widget extends Widget_Base {
 		$has_custom_cart_text = ! empty( $settings['product_action_button_text'] );
 
 		if ( $has_custom_cart_text ) {
-			// To change add to cart text on single product page.
-			add_filter( 'woocommerce_product_single_add_to_cart_text', array( $this, 'add_to_cart_text' ) );
-			// To change add to cart text on product archives(Collection) page.
-			add_filter( 'woocommerce_product_add_to_cart_text', array( $this, 'add_to_cart_text' ) );
+			add_filter( 'woocommerce_product_add_to_cart_text', array( $this, 'add_to_cart_text' ), 10, 2 );
 		}
 
 		?>
@@ -770,7 +768,6 @@ class Alpha_SP_Widget extends Widget_Base {
 		<?php
 
 		if ( $has_custom_cart_text ) {
-			remove_filter( 'woocommerce_product_single_add_to_cart_text', array( $this, 'add_to_cart_text' ) );
 			remove_filter( 'woocommerce_product_add_to_cart_text', array( $this, 'add_to_cart_text' ) );
 		}
 	}
