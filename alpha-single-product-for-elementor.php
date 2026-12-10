@@ -5,11 +5,10 @@
  * Description: Single WooCommerce Product Widget Addon For Elementor.
  * Author:      Ali Ali
  * Author URI:  https://github.com/Ali7Ali
- * Version:     1.3.0
+ * Version:     1.3.1
  * Text Domain: alpha-single-product-for-elementor
  * Domain Path: /languages
  * Requires at least: 6.4
- * Tested up to: 7.0
  * Requires PHP: 7.4
  * License: GPLv3
  *
@@ -39,18 +38,18 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( defined( 'ALPHASP_PLUGIN_FILE' ) && realpath( (string) ALPHASP_PLUGIN_FILE ) !== realpath( __FILE__ ) ) {
-	if ( ! function_exists( 'alpha_single_product_for_elementor_duplicate_copy_notice' ) ) {
+	if ( ! function_exists( 'alphasp_duplicate_copy_notice' ) ) {
 		/**
 		 * Display a notice when another copy of the plugin is already active.
 		 */
-		function alpha_single_product_for_elementor_duplicate_copy_notice(): void {
+		function alphasp_duplicate_copy_notice(): void {
 			printf(
 				'<div class="notice notice-error"><p>%s</p></div>',
 				esc_html__( 'Alpha Single Product For Elementor is already active from another plugin folder. Deactivate and delete the old copy before activating this one, or install the update using a ZIP whose top-level folder is alpha-single-product-for-elementor.', 'alpha-single-product-for-elementor' )
 			);
 		}
 	}
-	add_action( 'admin_notices', 'alpha_single_product_for_elementor_duplicate_copy_notice' );
+	add_action( 'admin_notices', 'alphasp_duplicate_copy_notice' );
 
 	register_activation_hook(
 		__FILE__,
@@ -72,7 +71,7 @@ if ( defined( 'ALPHASP_PLUGIN_FILE' ) && realpath( (string) ALPHASP_PLUGIN_FILE 
 	return;
 }
 
-define( 'ALPHASP_VERSION', '1.3.0' );
+define( 'ALPHASP_VERSION', '1.3.1' );
 define( 'ALPHASP_PLUGIN_FILE', __FILE__ );
 define( 'ALPHASP_PLUGIN_URL', plugins_url( '/', ALPHASP_PLUGIN_FILE ) );
 define( 'ALPHASP_PLUGIN_PATH', plugin_dir_path( ALPHASP_PLUGIN_FILE ) );
